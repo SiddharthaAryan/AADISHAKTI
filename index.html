@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The MasterForecaster · KashmirStorz</title>
+<meta name="description" content="The MasterForecaster for KashmirStorz: demand forecast, July fibre buy, product allocation and cash payback in one dashboard. Team Act1Scene3, IIM Jammu, Ops Samasya 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a planning desk for one fibre buy a year. IDEA: the ledger Mehreen opens in April.
+   COLOUR: navy #0B1F4B, royal blue #1F4FBF, highlighter yellow #FFD23F on white. TYPE: Merriweather headings, Inter numbers. */
+:root{--navy:#0B1F4B;--navy2:#132B63;--blue:#1F4FBF;--blue2:#6F8FD8;--blue3:#9DB2E3;--sky:#DCE6FA;--sky2:#EEF3FC;--yellow:#FFD23F;--yellow2:#FFF4C7;--bg:#F3F6FB;--body:#28344F;--muted:#5A6782;--line:#D8E0EE;--red:#B42318}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);background-image:radial-gradient(#D6DEEE 1px,transparent 1.3px);background-size:20px 20px;font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--body)}
+b{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* header */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(100deg,#0B1F4B 0%,#132B63 60%,#1A3780 100%);border-bottom:4px solid var(--yellow);color:#fff;box-shadow:0 4px 18px rgba(11,31,75,.35)}
+.hin{max-width:1440px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px 22px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.05}
+.brand .t1{font-family:Merriweather,Georgia,serif;font-weight:900;font-size:22px;letter-spacing:.2px}
+.brand .t1 span{color:var(--yellow)}
+.brand .t2{font-size:11.5px;letter-spacing:2.6px;color:#AFC0E6;font-weight:700;margin-top:4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{background:transparent;border:1px solid #3A5490;color:#C9D4EE;border-radius:22px;padding:8px 16px;font:600 14px Inter,system-ui,sans-serif;cursor:pointer;transition:.25s}
+.tab:hover{border-color:var(--yellow);color:#fff}
+.tab.on{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
+.hbtn{margin-left:auto;background:#fff;color:var(--navy);border:none;border-radius:22px;padding:9px 16px;font:700 13.5px Inter,system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.hbtn:hover{background:var(--yellow)}
+main{max-width:1440px;margin:0 auto;padding:18px 22px 30px}
+.view{display:none}.view.on{display:block;animation:fadein .45s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 3px rgba(11,31,75,.14),0 8px 20px rgba(11,31,75,.06);padding:16px 18px}
+.tag{display:inline-block;background:var(--navy);color:#fff;font-weight:800;font-size:12px;letter-spacing:1.3px;padding:5px 10px;border-radius:4px;box-shadow:3px 3px 0 var(--yellow);margin:0 0 12px}
+.tag.y{background:var(--yellow);color:var(--navy);box-shadow:3px 3px 0 var(--navy)}.tag.b{background:var(--blue);box-shadow:3px 3px 0 var(--navy)}
+.ev{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:8px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:9px;box-shadow:0 1px 3px rgba(11,31,75,.14);border-left:6px solid var(--blue);padding:10px 14px}
+.kpi.y{border-left-color:var(--yellow)}.kpi.n{border-left-color:var(--navy)}
+.kpi .v{font-family:Merriweather,Georgia,serif;font-weight:900;font-size:24px;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.45}
+.hl{background:linear-gradient(100deg,rgba(255,210,63,0) 0,#FFD23F .3em,#FFE27A 1em,#FFD23F calc(100% - .3em),rgba(255,210,63,0) 100%);padding:0 .35em;border-radius:.2em}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{background:var(--navy);color:#fff;text-align:right;padding:7px 8px;font-weight:600}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:1px solid #E6EBF4;text-align:right}
+tr.hi td{background:var(--yellow);font-weight:700;color:var(--navy)}tr.band td{background:var(--sky2)}
+.scroll{overflow-x:auto}
+/* controls */
+.ctl{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.ctl:first-of-type{border-top:none}
+.ctl label{font-size:13.5px;color:var(--body)}
+.ctl output{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl input[type=range]{grid-column:1/3}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:4px;background:linear-gradient(90deg,var(--blue) var(--p,50%),#DCE3F0 var(--p,50%));outline:none;margin:8px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--blue);box-shadow:0 1px 4px rgba(11,31,75,.4);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--blue);cursor:pointer}
+input[type=range]:focus-visible{box-shadow:0 0 0 3px var(--yellow)}
+select{padding:6px 8px;border:1px solid var(--line);border-radius:6px;font:600 13px Inter,system-ui,sans-serif;color:var(--navy);background:#fff;max-width:100%}
+.chk{width:20px;height:20px;accent-color:#1F4FBF;cursor:pointer}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.pbtn{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:18px;padding:6px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.pbtn.on,.pbtn:hover{background:var(--blue);color:#fff}
+.prod{display:grid;grid-template-columns:28px minmax(0,1.5fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.3fr);gap:14px;align-items:center;padding:10px 8px;border-top:1px solid var(--line);transition:opacity .3s}
+.prod.head{border-top:none;background:var(--navy);color:#fff;border-radius:8px 8px 0 0;font-size:12.5px;font-weight:600;padding:9px 8px}
+.prod.off{opacity:.42}
+.pn b{display:block}.pn small{color:var(--muted);font-size:12px}
+.sl small{display:block;font-size:12px;color:var(--muted)}
+.mk{text-align:right}.mk b{font-family:Merriweather,Georgia,serif;font-size:18px;font-variant-numeric:tabular-nums}
+.mbar{height:8px;background:var(--sky2);border-radius:4px;margin-top:5px;overflow:hidden}.mbar i{display:block;height:8px;border-radius:4px;background:var(--blue);transition:width .15s}
+.alg ol{margin:0;padding-left:20px}.alg li{margin:5px 0;font-size:13.5px}
+code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12.5px;background:var(--sky2);padding:1px 5px;border-radius:4px;color:var(--navy)}
+.big{font-family:Merriweather,Georgia,serif;font-weight:900;font-size:42px;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.warn{background:#FDECEA;border-left:5px solid var(--red);padding:8px 12px;border-radius:6px;font-size:13px;color:#7A1D14;margin-top:10px}
+.ok{background:var(--sky2);border-left:5px solid var(--blue);padding:8px 12px;border-radius:6px;font-size:13px;margin-top:10px}
+.fig svg{display:block;width:100%;height:auto}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;margin-top:6px}.lg span i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:6px 16px 26px}
+/* walkthrough */
+#veil{position:fixed;inset:0;z-index:80;pointer-events:none;display:none}
+#spot{position:fixed;z-index:81;border:3px solid var(--yellow);border-radius:12px;box-shadow:0 0 0 200vmax rgba(5,14,38,.6),0 0 0 6px rgba(255,210,63,.35),0 0 30px 8px rgba(255,210,63,.55);transition:top .65s cubic-bezier(.65,0,.35,1),left .65s cubic-bezier(.65,0,.35,1),width .65s cubic-bezier(.65,0,.35,1),height .65s cubic-bezier(.65,0,.35,1),opacity .4s;pointer-events:none;opacity:0;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 200vmax rgba(5,14,38,.6),0 0 0 9px rgba(255,210,63,.25),0 0 42px 14px rgba(255,210,63,.7)}}
+#tip{position:fixed;z-index:83;width:min(430px,92vw);background:#fff;border-radius:12px;box-shadow:0 18px 50px rgba(5,14,38,.45);border-top:6px solid var(--yellow);padding:14px 16px 12px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s,top .65s cubic-bezier(.65,0,.35,1),left .65s cubic-bezier(.65,0,.35,1);pointer-events:auto}
+#tip.show{opacity:1;transform:none}
+#tip .st{font-size:11.5px;font-weight:800;letter-spacing:2px;color:var(--blue)}
+#tip h3{font-family:Merriweather,Georgia,serif;font-weight:900;font-size:19px;color:var(--navy);margin:4px 0 6px;line-height:1.25}
+#tip p{margin:0 0 8px;font-size:14px}
+#tip .dec{background:var(--yellow2);border-left:4px solid var(--yellow);border-radius:6px;padding:7px 10px;font-size:13.5px;color:var(--navy)}
+#tip .dec b{letter-spacing:1px;font-size:11.5px;display:block;color:#7A5B00}
+#wbar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:84;background:var(--navy);color:#fff;border-radius:30px;padding:8px 10px 8px 18px;display:none;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(5,14,38,.5);border:2px solid var(--yellow);font-size:13px;white-space:nowrap}
+#wbar .trk{width:min(260px,32vw);height:6px;background:#2A4280;border-radius:4px;overflow:hidden}#wbar .trk i{display:block;height:6px;width:0;background:var(--yellow)}
+#wbar button{background:#fff;color:var(--navy);border:none;border-radius:18px;padding:7px 12px;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+#wbar button:hover{background:var(--yellow)}
+#cursor{position:fixed;z-index:85;left:0;top:0;width:30px;height:30px;pointer-events:none;opacity:0;transition:opacity .3s;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+#cursor.glide{transition:left .55s cubic-bezier(.65,0,.35,1),top .55s cubic-bezier(.65,0,.35,1),opacity .3s}
+#cursor::after{content:"";position:absolute;left:-10px;top:-10px;width:22px;height:22px;border-radius:50%;background:rgba(255,210,63,.75);transform:scale(0);transition:transform .2s}
+#cursor.press::after{transform:scale(1)}
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,rgba(31,79,191,.92),rgba(11,31,75,.97));padding:18px}
+.modal.show{display:flex;animation:fadein .5s ease}
+.mbox{max-width:760px;width:100%;color:#fff;text-align:center}
+.mbox .kick{letter-spacing:4px;font-weight:800;font-size:12.5px;color:var(--yellow)}
+.mbox h1{font-family:Merriweather,Georgia,serif;font-weight:900;font-size:clamp(34px,6vw,60px);line-height:1.05;margin:12px 0 6px}
+.mbox h1 span{color:var(--yellow)}
+.mbox .sub{font-size:17px;color:#C9D4EE;margin:0 auto 18px;max-width:620px}
+.steps3{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0 0 22px}
+.steps3 span{border:1px solid #5170B8;border-radius:20px;padding:7px 14px;font-size:13.5px;color:#DCE6FA}
+.steps3 span b{color:var(--yellow)}
+.mbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.mbtns button{border:none;border-radius:28px;padding:13px 24px;font:800 15px Inter,system-ui,sans-serif;cursor:pointer}
+.go{background:var(--yellow);color:var(--navy)}.go:hover{background:#fff}
+.alt{background:transparent;color:#fff;border:2px solid #fff!important}.alt:hover{background:#fff;color:var(--navy)}
+.count{font-family:Merriweather,Georgia,serif;font-size:15px;color:#AFC0E6;margin-top:14px}
+.tips{text-align:left;background:rgba(255,255,255,.08);border:1px solid #3A5490;border-radius:12px;padding:14px 18px;margin:0 auto 20px;max-width:560px;font-size:14.5px;color:#DCE6FA}
+.tips{list-style:none}.tips li{margin:6px 0}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g3{grid-template-columns:1fr!important}.prod{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr)}.prod>.c4,.prod>.c5{grid-column:2/4}.prod.head{display:none}.hbtn{margin-left:0}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+ <div class="brand"><div class="t1">The <span>MasterForecaster</span></div><div class="t2">FOR KASHMIRSTORZ · TEAM ACT1SCENE3 · IIM JAMMU</div></div>
+ <nav class="tabs" role="tablist" aria-label="Dashboard views">
+  <button class="tab on" data-v="v1" role="tab" id="t-v1">① Forecast &amp; buy</button>
+  <button class="tab" data-v="v2" role="tab" id="t-v2">② Allocate the lot</button>
+  <button class="tab" data-v="v3" role="tab" id="t-v3">③ Cash &amp; break-even</button>
+ </nav>
+ <button class="hbtn" id="replay" type="button">▶ Replay the 2-minute walkthrough</button>
+</div></header>
+
+<main>
+<!-- ============ VIEW 1 ============ -->
+<section class="view on" id="v1" aria-labelledby="t-v1">
+ <div class="kpis" id="k1"></div>
+ <div class="grid g2" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+  <div class="card" id="cFc"><span class="tag">DEMAND · FY23–FY26 ACTUAL AND FY27 FORECAST, SE</span><span class="ev">Exhibit 2</span>
+   <div class="fig" id="fcChart"></div>
+   <div class="lg"><span><i style="background:#9DB2E3"></i>Actual plain sales</span><span><i style="background:#1F4FBF"></i>FY27 forecast</span><span><i style="background:#FFD23F"></i>Peak quarter</span><span><i style="background:#0B1F4B;height:3px"></i>Model fit</span></div>
+   <div class="scroll" style="margin-top:10px"><table id="hoTab"></table></div>
+  </div>
+  <div class="card alg" id="cAlgo"><span class="tag b">THE ALGORITHM</span>
+   <p style="margin:0 0 8px"><b>Multiplicative seasonal decomposition</b> (classical ratio-to-moving-average) <b>× ordinary-least-squares trend</b>, chosen because four years of quarterly data show a stable season and steady growth.</p>
+   <ol>
+    <li><b>Centred moving average</b>: <code>CMAₜ = ½(MA₄ₜ + MA₄ₜ₊₁)</code> removes the season.</li>
+    <li><b>Seasonal index</b>: <code>S_q = mean(yₜ ÷ CMAₜ)</code>, scaled so ΣS = 4 → <b id="siTxt"></b>.</li>
+    <li><b>Trend</b>: deseasonalise <code>dₜ = yₜ ÷ S_q</code>, fit <code>dₜ = a + b·t</code> by OLS → <b id="abTxt"></b>.</li>
+    <li><b>Forecast</b>: <code>ŷₜ = (a + b·t) × S_q</code>.</li>
+    <li><b>Validation</b>: refit on FY23–25 only, predict FY26: <b id="mapeTxt"></b>.</li>
+   </ol>
+   <p class="note" style="margin-top:8px">Then a <b>newsvendor</b> model sizes the July buy: <code>Q* = μ + z·σ</code>, <code>z = Φ⁻¹(Cu ÷ (Cu + Co))</code>. Cash runs through a <b>FIFO lot bridge</b>: old stock sells first, so only sales made from July fibre repay it.</p>
+  </div>
+ </div>
+ <div class="grid g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)">
+  <div class="card" id="cBuy"><span class="tag y">HOW MUCH TO BUY IN JULY · NEWSVENDOR</span><span class="ev">Exhibit 3</span>
+   <div class="ctl" id="fLeh"><label for="slLeh">Leh price, ₹/kg</label><output id="oLeh"></output><input type="range" id="slLeh" data-p="pLeh" min="12000" max="24000" step="500"></div>
+   <div class="ctl" id="fEm"><label for="slEm">Srinagar emergency price, ₹/kg</label><output id="oEm"></output><input type="range" id="slEm" data-p="pEm" min="20000" max="40000" step="500"></div>
+   <div class="ctl"><label for="slCar">Carrying cost, % a year</label><output id="oCar"></output><input type="range" id="slCar" data-p="car" min="5" max="30" step="1"></div>
+   <div class="ctl" id="fSig"><label for="slSig">Demand error σ, % of forecast</label><output id="oSig"></output><input type="range" id="slSig" data-p="sig" min="4" max="30" step="1"></div>
+   <div class="ctl"><label for="slStock">Fibre in store on 1 July, kg</label><output id="oStock"></output><input type="range" id="slStock" data-p="stock" min="0" max="150" step="5"></div>
+   <div id="buyOut"></div>
+  </div>
+  <div class="card" id="cStock"><span class="tag b">WHEN TO BUY · FIBRE IN STORE, JULY TO JUNE (KG)</span>
+   <div class="ctl" id="fMult" style="border:none"><label for="slMult">What if demand runs above or below forecast?</label><output id="oMult"></output><input type="range" id="slMult" data-p="mult" min="-20" max="25" step="1"></div>
+   <div class="grid" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);margin:0">
+    <div class="fig" id="stockChart"></div>
+    <div id="calendar"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ VIEW 2 ============ -->
+<section class="view" id="v2" aria-labelledby="t-v2">
+ <div class="kpis" id="k2"></div>
+ <div class="card" id="cProds" style="margin-bottom:16px"><span class="tag">TICK WHAT THIS FIBRE BECOMES · SHARE · CHANNEL · PRICE</span>
+  <div class="presets" id="presets"></div>
+  <div class="prod head"><div></div><div>Product (plain fibre)</div><div>Share of the lot</div><div class="c4">Channel</div><div class="c5">Wholesale price per unit</div><div style="text-align:right">Margin per kg of fibre</div></div>
+  <div id="prods"></div>
+  <p class="note" style="margin:8px 0 0">Sozni shawls are embroidered on base shawls bought from a partner weaver (Exhibit 1), so they never draw on this lot. Margin per kg = (price × channel factor − full cost) × units per kg; full cost per SE = fibre ₹4,250 + carrying and buying risk ₹467 + spinning (₹625 mill / ₹7,750 hand) + weaving ₹1,404 + finishing ₹790.</p>
+ </div>
+ <div class="grid g3" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)">
+  <div class="card" id="cMpk"><span class="tag y">MARGIN PER KG OF FIBRE, LIVE</span><div id="mpkChart"></div></div>
+  <div class="card" id="cChan"><span class="tag b">CHANNEL TERMS</span><span class="ev">assumptions you set</span><div id="chan"></div>
+   <p class="note" style="margin:6px 0 0">The case gives wholesale prices only; channel factors and collection days come from confirmed orders.</p></div>
+  <div class="card" id="cFeas"><span class="tag">CAN IT BE MADE IN TIME?</span><div id="feas"></div></div>
+ </div>
+</section>
+
+<!-- ============ VIEW 3 ============ -->
+<section class="view" id="v3" aria-labelledby="t-v3">
+ <div class="kpis" id="k3"></div>
+ <div class="grid g2" style="grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)">
+  <div class="card" id="cCash"><span class="tag">CUMULATIVE CASH FROM THE JULY LOT, ₹ LAKH</span><span class="ev">FIFO lot bridge</span>
+   <div class="fig" id="cashChart"></div>
+   <div class="lg"><span><i style="background:#9DB2E3"></i>Cash still out</span><span><i style="background:#1F4FBF"></i>Cash recovered</span><span><i style="background:#FFD23F"></i>Break-even month</span><span><i style="background:#0B1F4B;height:3px"></i>Base plan for comparison</span></div>
+  </div>
+  <div class="card" id="cLev"><span class="tag y">QUICK LEVERS</span>
+   <div class="ctl" id="fTerms"><label for="slTerms">Extra collection delay on every sale, days</label><output id="oTerms"></output><input type="range" id="slTerms" data-p="terms" min="0" max="120" step="5"></div>
+   <div class="ctl" id="fGI"><label for="slGI">GI hand-spun shawl price, ₹</label><output id="oGI"></output><input type="range" id="slGI" data-s="gs" min="12000" max="30000" step="100"></div>
+   <div class="ctl" id="fStole"><label for="slStole">Share of the lot made into stoles</label><output id="oStole"></output><input type="range" id="slStole" min="0" max="100" step="5"></div>
+   <div id="beBig" style="margin-top:8px"></div>
+  </div>
+ </div>
+ <div class="grid g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.65fr)">
+  <div class="card" id="cScen"><span class="tag b">EVERY ALLOCATION HAS A PAYBACK MONTH</span><div id="scen"></div></div>
+  <div class="card" id="cBridge"><span class="tag">MONTHLY CASH BRIDGE · JULY LOT, ₹ LAKH</span><div class="scroll" id="bridge"></div></div>
+ </div>
+</section>
+</main>
+<footer>Company figures from the KashmirStorz case exhibits (fictional data). Channel factors and collection days are user assumptions. Built by Team Act1Scene3, IIM Jammu · Ops Samasya 2026, SKEIN, IIM Udaipur.</footer>
+
+<!-- walkthrough layers -->
+<div id="veil"></div><div id="spot"></div>
+<div id="tip" role="dialog" aria-live="polite"><div class="st" id="tipSt"></div><h3 id="tipH"></h3><p id="tipP"></p><div class="dec" id="tipD"></div></div>
+<div id="wbar"><span id="wTime">2:00</span><div class="trk"><i id="wProg"></i></div><button id="wPause" type="button">Pause</button><button id="wSkip" type="button">Skip ▸</button></div>
+<svg id="cursor" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 2 L4 24 L10 18.5 L14 27 L18 25.3 L14 17 L22 17 Z" fill="#fff" stroke="#0B1F4B" stroke-width="2" stroke-linejoin="round"/></svg>
+<div class="modal" id="intro"><div class="mbox">
+ <div class="kick">OPS SAMASYA 2026 · TEAM ACT1SCENE3 · IIM JAMMU</div>
+ <h1>The <span>MasterForecaster</span><br>for KashmirStorz</h1>
+ <p class="sub">One fibre purchase a year commits ₹1.2 crore. Watch how the forecast, the July buy, the product mix and the payment terms decide <b style="color:#FFD23F">when that cash comes back</b>.</p>
+ <div class="steps3"><span><b>1</b> Forecast &amp; buy</span><span><b>2</b> Allocate the lot</span><span><b>3</b> Cash &amp; break-even</span></div>
+ <div class="mbtns"><button class="go" id="startW" type="button">▶ Watch the 2-minute walkthrough</button><button class="alt" id="skipW" type="button">Go straight to the dashboard</button></div>
+ <div class="count" id="countTxt"></div>
+</div></div>
+<div class="modal" id="outro"><div class="mbox">
+ <div class="kick">WALKTHROUGH COMPLETE</div>
+ <h1>Now it’s <span>your turn</span>.</h1>
+ <p class="sub">Explore the dashboard manually. Every chart, KPI and table recalculates the moment you move something.</p>
+ <ul class="tips"><li>① Drag <b style="color:#FFD23F">demand error</b> or the <b style="color:#FFD23F">emergency price</b> to see the July buy change.</li><li>① Slide <b style="color:#FFD23F">demand vs forecast</b> to find the month the fibre store runs dry.</li><li>② Tick products, move shares, switch channels and watch <b style="color:#FFD23F">margin per kg</b>.</li><li>③ Pull the quick levers and watch the <b style="color:#FFD23F">break-even month</b> move.</li></ul>
+ <div class="mbtns"><button class="go" id="explore" type="button">Explore the dashboard</button><button class="alt" id="again" type="button">↺ Replay walkthrough</button></div>
+</div></div>
+
+<script>
+{
+// ================= CASE DATA =================
+const HIST=[446,321,827,483,445,359,902,482,520,399,955,558,552,417,1046,570];
+const M=["Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun"];
+const PLAN={prod:[233.33,233.33,233.33,283,283,283,208.67,208.67,208.67,206,206,206],
+ lotProd:[0,226.67,233.33,283,283,283,208.67,208.67,208.67,206,206,206],
+ lotSold:[0,0,67,330.6,363.66,407.74,208.67,208.67,208.67,206,206,206],
+ wPerSE:[1340,1340,1340,1399.2,1399.2,1399.2,1207.7,1207.7,1207.7,1223.3,1223.3,1223.3]};
+const COST={fibre:4250,carry:467,weave:1404,finish:790,spinM:625,spinH:7750};
+const $=id=>document.getElementById(id);
+const fmt=(x,d=0)=>Number(x).toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
+const rs=x=>(x<0?"−₹":"₹")+fmt(Math.abs(x));
+// ================= FORECAST MODEL =================
+function fit(y){const n=y.length;const ma=[];for(let i=0;i+4<=n;i++)ma.push((y[i]+y[i+1]+y[i+2]+y[i+3])/4);
+ const cma=[];for(let i=0;i+1<ma.length;i++)cma.push((ma[i]+ma[i+1])/2);
+ const r=[[],[],[],[]];cma.forEach((c,i)=>r[(i+2)%4].push(y[i+2]/c));
+ let si=r.map(a=>a.reduce((s,v)=>s+v,0)/a.length);const k=4/si.reduce((s,v)=>s+v,0);si=si.map(v=>v*k);
+ const d=y.map((v,i)=>v/si[i%4]);const mt=(n+1)/2,md=d.reduce((s,v)=>s+v,0)/n;let num=0,den=0;
+ d.forEach((di,i)=>{num+=(i+1-mt)*(di-md);den+=(i+1-mt)**2});const b=num/den,a=md-b*mt;
+ return{si,a,b,f:t=>(a+b*t)*si[(t-1)%4]}}
+const MOD=fit(HIST);const FC=[17,18,19,20,21].map(t=>Math.round(MOD.f(t)));const FIT=HIST.map((_,i)=>MOD.f(i+1));
+const HO=fit(HIST.slice(0,12));const hoPred=[13,14,15,16].map(t=>HO.f(t));
+const MAPE=hoPred.reduce((s,p,i)=>s+Math.abs(p-HIST[12+i])/HIST[12+i],0)/4*100;
+// ================= STATS =================
+function ninv(p){const a=[-39.6968302866538,220.946098424521,-275.928510446969,138.357751867269,-30.6647980661472,2.50662827745924],b=[-54.4760987982241,161.585836858041,-155.698979859887,66.8013118877197,-13.2806815528857],c=[-0.00778489400243029,-0.322396458041136,-2.40075827716184,-2.54973253934373,4.37466414146497,2.93816398269878],d=[0.00778469570904146,0.32246712907004,2.445134137143,3.75440866190742];
+ const q=p-0.5;if(Math.abs(q)<=0.425){const r=q*q;return q*(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}
+ const r=Math.sqrt(-Math.log(q<0?p:1-p));const x=(((((c[0]*r+c[1])*r+c[2])*r+c[3])*r+c[4])*r+c[5])/((((d[0]*r+d[1])*r+d[2])*r+d[3])*r+1);return q<0?x:-x}
+const npdf=z=>Math.exp(-z*z/2)/Math.sqrt(2*Math.PI);
+function ncdf(z){const t=1/(1+0.2316419*Math.abs(z));const d=npdf(z)*t*(0.31938153+t*(-0.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-d:d}
+// ================= STATE =================
+const PRODUCTS=[{id:"ms",name:"Machine-spun shawl",sub:"1 SE · mill yarn ₹2,500/kg",se:1,spin:"M",min:10000,max:30000},
+ {id:"mt",name:"Machine-spun stole",sub:"0.5 SE · mill yarn",se:.5,spin:"M",min:5000,max:16000},
+ {id:"gs",name:"GI hand-spun shawl",sub:"1 SE · hand yarn ₹31,000/kg",se:1,spin:"H",min:10000,max:30000},
+ {id:"gt",name:"GI hand-spun stole",sub:"0.5 SE · hand yarn",se:.5,spin:"H",min:5000,max:16000}];
+const BASE_CH={show:{n:"Srinagar showroom",f:1,d:0},whole:{n:"Wholesale: Delhi, Mumbai, Bengaluru",f:1,d:60},exp:{n:"Export: UK, Germany",f:1,d:90}};
+const BASE_P={pLeh:17000,pEm:26000,car:15,sig:12,stock:60,mult:0,terms:0};
+const BASE_S={on:{ms:true,mt:false,gs:true,gt:false},share:{ms:70,mt:0,gs:30,gt:0},ch:{ms:"show",mt:"show",gs:"show",gt:"show"},price:{ms:15000,mt:8000,gs:15000,gt:8000},pedal:false,preset:"base"};
+let P,S,CH;const R={fc:1};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function reset(){P=clone(BASE_P);S=clone(BASE_S);CH=clone(BASE_CH);R.fc=1}
+reset();
+const PRESETS={base:{l:"Base: 70/30 shawls, paid on delivery",on:{ms:1,gs:1},share:{ms:70,mt:0,gs:30,gt:0},ch:"show",gs:15000,gt:8000},
+ terms:{l:"Same mix, 60-day wholesale",on:{ms:1,gs:1},share:{ms:70,mt:0,gs:30,gt:0},ch:"whole",gs:15000,gt:8000},
+ stoles:{l:"All stoles (₹16,000/SE)",on:{mt:1,gt:1},share:{ms:0,mt:70,gs:0,gt:30},ch:"show",gs:15000,gt:8000},
+ gi:{l:"GI repriced to ₹22,600 / ₹12,000",on:{ms:1,gs:1},share:{ms:70,mt:0,gs:30,gt:0},ch:"show",gs:22600,gt:12000}};
+function presetState(k){const p=PRESETS[k];const s=clone(S);for(const id of["ms","mt","gs","gt"]){s.on[id]=!!p.on[id];s.share[id]=p.share[id];s.ch[id]=p.ch}
+ s.price={ms:15000,mt:8000,gs:p.gs,gt:p.gt};s.preset=k;return s}
+// ================= ENGINE =================
+function buyCalc(){const cover=FC[1]+FC[2]+FC[3]+FC[4];const mu=cover*.25,sd=P.sig/100*mu;const Cu=P.pEm-P.pLeh,Co=P.pLeh*P.car/100;
+ const cr=Math.min(.995,Math.max(.005,Cu/(Cu+Co)));const z=ninv(cr);const target=mu+z*sd;const buy=Math.max(0,target-P.stock);
+ const zz=(target-mu)/sd;const L=npdf(zz)-zz*(1-ncdf(zz));const short=sd*L,over=(target-mu)+short;
+ return{cover,mu,sd,Cu,Co,cr,z,target,buy,cash:buy*P.pLeh,pShort:1-ncdf(zz),ecost:Co*over+Cu*short}}
+function mixOf(s){const ids=["ms","mt","gs","gt"].filter(i=>s.on[i]&&s.share[i]>0);const tot=ids.reduce((a,i)=>a+s.share[i],0)||1;
+ return ids.map(i=>{const p=PRODUCTS.find(x=>x.id===i);const c=CH[s.ch[i]];return{...p,w:s.share[i]/tot,price:s.price[i]*c.f,lag:Math.round((c.d+P.terms)/30)}})}
+const unitCost=p=>(COST.fibre+COST.carry+(p.spin==="H"?COST.spinH:COST.spinM)+COST.weave+COST.finish)*p.se;
+const mpk=p=>(p.price-unitCost(p))/(.25*p.se);
+function cashCalc(s,b){const mx=mixOf(s);const lot=b.buy,fib=lot*P.pLeh;
+ const priceSE=mx.reduce((a,p)=>a+p.w*p.price/p.se,0);const spinSE=mx.reduce((a,p)=>a+p.w*(p.spin==="H"?COST.spinH:COST.spinM),0);
+ const out=PLAN.lotProd.map((q,t)=>q*(spinSE+COST.finish+PLAN.wPerSE[t]));out[0]+=fib;
+ const inn=Array(12).fill(0);mx.forEach(p=>PLAN.lotSold.forEach((q,t)=>{const tt=t+p.lag;if(tt<12)inn[tt]+=q*p.w*p.price/p.se}));
+ let c=0;const cum=out.map((o,t)=>(c+=inn[t]-o));const be=cum.findIndex(v=>v>=0);
+ return{mx,out,inn,cum,beIdx:be,be:be<0?"after June":M[be],priceSE,spinSE,gpkg:mx.reduce((a,p)=>a+p.w*mpk(p),0)}}
+// ================= CHARTS =================
+function axisChart({W,H,pl=46,pr=12,pt=18,pb=30,min,max,ticks=4,labels,body}){
+ const iw=W-pl-pr,ih=H-pt-pb,n=labels.length,gw=iw/n,Y=v=>pt+ih*(max-v)/(max-min),X=i=>pl+i*gw;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+ for(let k=0;k<=ticks;k++){const v=min+(max-min)*k/ticks;s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${Math.abs(v)<1e-9?"#0B1F4B":"#E6EBF4"}" stroke-width="${Math.abs(v)<1e-9?1.6:1}"/><text x="${pl-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#5A6782">${fmt(v)}</text>`}
+ s+=body({Y,X,gw,iw,ih,pl,pt});labels.forEach((l,i)=>{if(l)s+=`<text x="${X(i)+gw/2}" y="${H-10}" font-size="11.5" text-anchor="middle" fill="#28344F" font-weight="${l.b?800:500}">${l.t||l}</text>`});return s+"</svg>"}
+function fcChart(){const vals=HIST.concat(FC.slice(0,4));const n=vals.length;const show=Math.max(1,Math.round(n*R.fc));
+ const labels=vals.map((_,i)=>i%4===0?{t:i<16?["FY23","FY24","FY25","FY26"][i/4]:"FY27 forecast",b:i>=16}:"");
+ $("fcChart").innerHTML=axisChart({W:860,H:280,min:0,max:1200,labels,body:({Y,X,gw})=>{let s=`<rect x="${X(12)}" y="12" width="${gw*4}" height="${Y(0)-12}" fill="#FFF4C7" opacity=".75"/><text x="${X(14)}" y="26" font-size="11.5" text-anchor="middle" font-weight="800" fill="#7A5B00">holdout year</text>`;
+  vals.forEach((v,i)=>{if(i>=show)return;const col=i<16?"#9DB2E3":(i===18?"#FFD23F":"#1F4FBF");s+=`<rect x="${X(i)+gw*.16}" y="${Y(v)}" width="${gw*.68}" height="${Y(0)-Y(v)}" rx="2" fill="${col}"${i===18?' stroke="#0B1F4B" stroke-width="1.5"':""}/>`;
+   if(i>=16||i%4===2)s+=`<text x="${X(i)+gw/2}" y="${Y(v)-6}" font-size="11.5" text-anchor="middle" font-weight="${i>=16?800:500}" fill="#0B1F4B">${fmt(v)}</text>`});
+  const fitv=FIT.concat(FC.slice(0,4)).slice(0,show);s+=`<polyline points="${fitv.map((v,i)=>`${X(i)+gw/2},${Y(v)}`).join(" ")}" fill="none" stroke="#0B1F4B" stroke-width="2.2" stroke-dasharray="6 4"/>`;return s}})}
+function stockChart(b){let st=b.buy+P.stock;const lev=[],m=P.mult/100;let first=-1;PLAN.prod.forEach((p,i)=>{st-=p*(1+m)*.25;lev.push(st);if(st<0&&first<0)first=i});
+ const min=Math.min(0,Math.floor(Math.min(...lev)/200)*200),max=800;
+ $("stockChart").innerHTML=axisChart({W:600,H:250,min,max,ticks:(max-min)/200,labels:M.map((x,i)=>({t:x,b:i===first})),body:({Y,X,gw})=>lev.map((v,i)=>`<rect x="${X(i)+gw*.18}" y="${Math.min(Y(v),Y(0))}" width="${gw*.64}" height="${Math.abs(Y(v)-Y(0))}" rx="2" fill="${v<0?"#B42318":"#1F4FBF"}"/>`).join("")});
+ return{lev,first,short:Math.max(0,-lev[11])}}
+function cashChart(cc,base){const vals=cc.cum.map(v=>v/1e5),bv=base.cum.map(v=>v/1e5);const lo=Math.min(-180,...vals,...bv),hi=Math.max(140,...vals,...bv);
+ const min=Math.floor(lo/50)*50,max=Math.ceil(hi/50)*50;
+ $("cashChart").innerHTML=axisChart({W:900,H:320,min,max,ticks:5,labels:M.map((x,i)=>({t:x,b:i===cc.beIdx})),body:({Y,X,gw})=>{let s="";
+  vals.forEach((v,i)=>{const col=i===cc.beIdx?"#FFD23F":(v<0?"#9DB2E3":"#1F4FBF");s+=`<rect x="${X(i)+gw*.17}" y="${Math.min(Y(v),Y(0))}" width="${gw*.66}" height="${Math.abs(Y(v)-Y(0))}" rx="3" fill="${col}"${i===cc.beIdx?' stroke="#0B1F4B" stroke-width="2"':""}/>`});
+  s+=`<polyline points="${bv.map((v,i)=>`${X(i)+gw/2},${Y(v)}`).join(" ")}" fill="none" stroke="#0B1F4B" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  const lowI=vals.indexOf(Math.min(...vals));s+=`<text x="${X(lowI)+gw/2}" y="${Y(vals[lowI])+16}" font-size="12" text-anchor="middle" font-weight="800" fill="#0B1F4B">${fmt(vals[lowI],1)}</text>`;
+  if(cc.beIdx>=0){const x=X(cc.beIdx)+gw/2;s+=`<g><rect x="${x-58}" y="${Y(max)+2}" width="116" height="24" rx="12" fill="#0B1F4B"/><text x="${x}" y="${Y(max)+18}" font-size="12" text-anchor="middle" font-weight="800" fill="#FFD23F">Break-even · ${M[cc.beIdx]}</text><line x1="${x}" x2="${x}" y1="${Y(max)+26}" y2="${Math.min(Y(vals[cc.beIdx]),Y(0))-4}" stroke="#0B1F4B" stroke-width="1.5" stroke-dasharray="3 3"/></g>`}
+  s+=`<text x="${X(11)+gw/2}" y="${Y(vals[11])-8}" font-size="12" text-anchor="middle" font-weight="800" fill="#1F4FBF">${fmt(vals[11],1)}</text>`;return s}})}
+// ================= RENDER =================
+const kp=(el,a)=>{el.innerHTML=a.map(([v,l,c])=>`<div class="kpi ${c||""}"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("")};
+function setFill(el){const p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty("--p",p+"%")}
+function syncControls(){
+ [["slLeh","pLeh","oLeh",v=>"₹"+fmt(v)],["slEm","pEm","oEm",v=>"₹"+fmt(v)],["slCar","car","oCar",v=>v+"%"],["slSig","sig","oSig",v=>v+"%"],["slStock","stock","oStock",v=>v+" kg"],["slMult","mult","oMult",v=>(v>0?"+":"")+v+"%"],["slTerms","terms","oTerms",v=>"+"+v+" days"]]
+  .forEach(([id,k,o,f])=>{$(id).value=P[k];$(o).textContent=f(P[k]);setFill($(id))});
+ $("slGI").value=S.price.gs;$("oGI").textContent="₹"+fmt(S.price.gs);setFill($("slGI"));
+ const st=Math.round((S.on.mt?S.share.mt:0)+(S.on.gt?S.share.gt:0));const tot=["ms","mt","gs","gt"].reduce((a,i)=>a+(S.on[i]?S.share[i]:0),0)||1;
+ $("slStole").value=Math.round(st/tot*100);$("oStole").textContent=Math.round(st/tot*100)+"%";setFill($("slStole"));
+ PRODUCTS.forEach(p=>{$("on-"+p.id).checked=S.on[p.id];$("sh-"+p.id).value=S.share[p.id];setFill($("sh-"+p.id));$("pr-"+p.id).value=S.price[p.id];setFill($("pr-"+p.id));$("ch-"+p.id).value=S.ch[p.id];$("row-"+p.id).classList.toggle("off",!S.on[p.id])});
+ Object.keys(CH).forEach(k=>{$("cf-"+k).value=CH[k].f;setFill($("cf-"+k));$("cd-"+k).value=CH[k].d;setFill($("cd-"+k))});
+ document.querySelectorAll(".pbtn").forEach(b=>b.classList.toggle("on",b.dataset.p===S.preset))}
+function render(){
+ const b=buyCalc();
+ // view 1
+ $("siTxt").textContent=MOD.si.map(v=>v.toFixed(2)).join(" / ");$("abTxt").textContent=`a = ${MOD.a.toFixed(1)}, b = +${MOD.b.toFixed(1)} SE a quarter`;
+ $("mapeTxt").textContent=`MAPE ${MAPE.toFixed(1)}%, annual error ${((hoPred.reduce((a,v)=>a+v,0)/2585-1)*100).toFixed(1)}%`;
+ const fy=FC.slice(0,4).reduce((a,v)=>a+v,0);
+ kp($("k1"),[[fmt(fy)+" SE","FY27 forecast · +"+((fy/2585-1)*100).toFixed(1)+"% on FY26","n"],[MAPE.toFixed(1)+"%","holdout error on FY26",""],[fmt(b.buy)+" kg","to buy in Leh in July","y"],["₹"+(b.cash/1e7).toFixed(3)+" cr","cash on delivery",""],[Math.round(b.cr*100)+"%","cycle service level",""]]);
+ fcChart();
+ $("hoTab").innerHTML=`<tr><th>Holdout test (trained FY23–FY25)</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>FY27 forecast</th></tr><tr><td>Predicted FY26</td>${hoPred.map(v=>`<td>${fmt(v)}</td>`).join("")}<td rowspan="2" style="font-weight:800;color:#0B1F4B">${FC.slice(0,4).map(v=>fmt(v)).join(" · ")}</td></tr><tr class="band"><td>Actual FY26</td>${HIST.slice(12).map(v=>`<td>${fmt(v)}</td>`).join("")}</tr>`;
+ $("buyOut").innerHTML=`<div style="display:flex;align-items:baseline;gap:12px;margin:10px 0 8px;flex-wrap:wrap"><span class="big">${fmt(b.buy)} kg</span><span class="note">≈ ₹${(b.cash/1e7).toFixed(3)} cr, cash on delivery</span></div>
+ <table><tr><th>Working</th><th></th></tr><tr><td>Need Jul–Jun: ${fmt(b.cover)} SE × 0.25 kg</td><td>${fmt(b.mu)} kg</td></tr>
+ <tr class="band"><td>Cu = ₹${fmt(b.Cu)} short · Co = ₹${fmt(b.Co)} over</td><td>CR ${b.cr.toFixed(2)}</td></tr>
+ <tr><td>Buffer: z ${b.z.toFixed(2)} × σ ${fmt(b.sd)} kg</td><td>${b.target-b.mu>=0?"+":"−"}${fmt(Math.abs(b.target-b.mu))} kg</td></tr>
+ <tr class="band"><td>Less fibre in store</td><td>−${fmt(P.stock)} kg</td></tr><tr class="hi"><td>Buy in July</td><td>${fmt(b.buy)} kg</td></tr></table>
+ <p class="note" style="margin:6px 0 0">Chance of running short: <b>${Math.round(b.pShort*100)}%</b> · expected cost of demand risk: <b>₹${(b.ecost/1e5).toFixed(2)} L</b> a year.</p>`;
+ const sc=stockChart(b);const mm=(P.mult>0?"+":"")+P.mult+"%";
+ $("calendar").innerHTML=`<table><tr><th>When</th><th>Action</th></tr><tr class="hi"><td>July · Leh</td><td>Buy ${fmt(b.buy)} kg</td></tr><tr><td>Jul–Aug</td><td>GI fibre to hand-spinners first</td></tr><tr class="band"><td>September</td><td>Check Q3 orders vs plan</td></tr>
+ <tr${sc.short>0?' class="hi"':""}><td>${sc.short>0?M[Math.max(0,sc.first-1)]:"Dec–Jan"}</td><td>${sc.short>0?`Top up ${fmt(Math.ceil(sc.short))} kg · +₹${(sc.short*(P.pEm-P.pLeh)/1e5).toFixed(1)} L`:"Re-run this chart"}</td></tr><tr><td>June</td><td>Carry ${fmt(Math.max(0,sc.lev[11]))} kg forward</td></tr></table>
+ <div class="${sc.short>0?"warn":"ok"}">${sc.short>0?`At <b>${mm}</b> demand the store runs dry in <b>${M[sc.first]}</b>: order ${fmt(Math.ceil(sc.short))} kg a month earlier, not in a February panic.`:`At <b>${mm}</b> demand the July buy lasts to June.`}</div>`;
+ // view 2
+ const cc=cashCalc(S,b),base=cashCalc(presetState("base"),b);
+ PRODUCTS.forEach(p=>{const c=CH[S.ch[p.id]];const v=mpk({...p,price:S.price[p.id]*c.f});
+  $("mk-"+p.id).innerHTML=`<b style="color:${v<5000?"#B42318":"#0B1F4B"}">${rs(v)}</b>`;$("mb-"+p.id).style.width=Math.max(0,Math.min(100,v/40000*100))+"%";$("mb-"+p.id).style.background=v<5000?"#B42318":(v>30000?"#1F4FBF":"#6F8FD8");
+  $("shv-"+p.id).textContent=S.share[p.id]+"% · "+fmt(S.share[p.id]/100*b.buy)+" kg";$("prv-"+p.id).textContent="₹"+fmt(S.price[p.id])});
+ const giW=cc.mx.filter(p=>p.spin==="H").reduce((a,p)=>a+p.w,0);const giKg=giW*PLAN.lotProd.reduce((a,v)=>a+v,0)*.25;const spinners=Math.ceil(giKg/(S.pedal?1.25:.8));
+ kp($("k2"),[[cc.mx.length+" lines","products ticked",""],["₹"+fmt(cc.priceSE),"average price per SE","n"],["₹"+fmt(cc.gpkg),"gross profit per kg of fibre","y"],["₹"+(cc.gpkg*b.buy/1e5).toFixed(1)+" L","gross profit on the lot",""],[cc.be,"break-even month","y"]]);
+ $("mpkChart").innerHTML=PRODUCTS.map(p=>{const c=CH[S.ch[p.id]];const v=mpk({...p,price:S.price[p.id]*c.f});const w=Math.max(1,Math.min(100,v/40000*100));
+  return`<div style="margin:9px 0;opacity:${S.on[p.id]?1:.45}"><div style="display:flex;justify-content:space-between;font-size:13.5px"><b>${p.name}</b><b>${rs(v)}</b></div><div style="height:16px;background:#EEF3FC;border-radius:4px;margin-top:4px;overflow:hidden"><div style="height:16px;width:${w}%;background:${v<5000?"#B42318":(v>30000?"#FFD23F":"#1F4FBF")};border-radius:4px;transition:width .2s"></div></div></div>`}).join("")+`<p class="note" style="margin:6px 0 0">Red: earns under ₹5,000 a kilo. Yellow: above ₹30,000.</p>`;
+ $("feas").innerHTML=`<table><tr><th>Check</th><th>Result</th></tr><tr><td>GI yarn to hand-spin, Aug–Jun</td><td><b>${fmt(giKg)} kg</b></td></tr>
+ <tr class="band"><td>Spinners needed · ${S.pedal?"pedal 6.25 g/day":"yinder 4 g/day"}</td><td><b>${fmt(spinners)}</b></td></tr><tr><td>First GI stock ready</td><td>${S.pedal?"mid-August":"September"}</td></tr><tr class="band"><td>Karkhana, Oct–Dec</td><td>849 of 950 SE</td></tr></table>
+ <label style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13.5px">Switch spinners to pedal wheels (pilot)<input type="checkbox" class="chk" id="pedal" ${S.pedal?"checked":""}></label>
+ <div class="${giW>.45?"warn":"ok"}">${giW>.45?"GI share above 45%: more hand-spinners than planned. Check before committing fibre.":"This mix fits the karkhana plan and the spinner network."}</div>`;
+ // view 3
+ kp($("k3"),[["₹"+(b.cash/1e5).toFixed(1)+" L","July outlay","n"],["−₹"+fmt(Math.abs(Math.min(...cc.cum))/1e5,1)+" L","lowest cash point",""],[cc.be,"break-even month","y"],["₹"+fmt(cc.cum[11]/1e5,1)+" L","cash back by June",""],["₹"+fmt(cc.priceSE),"average price per SE",""]]);
+ cashChart(cc,base);
+ const shift=(cc.beIdx<0?12:cc.beIdx)-(base.beIdx<0?12:base.beIdx);
+ $("beBig").innerHTML=`<div style="background:#0B1F4B;border-radius:10px;padding:14px 16px;color:#fff;display:flex;align-items:center;gap:16px"><div><div style="font-size:12px;letter-spacing:2px;color:#AFC0E6;font-weight:800">BREAK-EVEN</div><div class="big" style="color:#FFD23F">${cc.be}</div></div><div style="font-size:13.5px;color:#DCE6FA">${shift===0?"Same month as the base plan.":(shift>0?`<b style="color:#fff">${shift} month${shift>1?"s":""} later</b> than the base plan (January).`:`<b style="color:#fff">${-shift} month${shift<-1?"s":""} earlier</b> than the base plan (January).`)}<br>₹${fmt(cc.cum[11]/1e5,1)} L back by June.</div></div>`;
+ $("scen").innerHTML=`<table><tr><th>Allocation</th><th>Profit/kg</th><th>Break-even</th><th>₹L by Jun</th></tr>${Object.entries(PRESETS).map(([k,p])=>{const r=cashCalc(presetState(k),b);return`<tr class="${S.preset===k?"hi":""}"><td>${p.l}</td><td>₹${fmt(r.gpkg)}</td><td><b>${r.be}</b></td><td>${fmt(r.cum[11]/1e5,1)}</td></tr>`}).join("")}
+ <tr class="band"><td><b>Your current settings</b></td><td>₹${fmt(cc.gpkg)}</td><td><b>${cc.be}</b></td><td>${fmt(cc.cum[11]/1e5,1)}</td></tr></table><p class="note" style="margin:8px 0 0">Choose the mix that ships in time, earns per kilo, and repays the July cash before the next buy.</p>`;
+ $("bridge").innerHTML=`<table><tr><th>₹ lakh</th>${M.map(x=>`<th>${x}</th>`).join("")}</tr><tr><td>Lot SE sold</td>${PLAN.lotSold.map(v=>`<td>${fmt(v)}</td>`).join("")}</tr>
+ <tr class="band"><td>Cash out</td>${cc.out.map(v=>`<td>${fmt(v/1e5,1)}</td>`).join("")}</tr><tr><td>Cash in</td>${cc.inn.map(v=>`<td>${fmt(v/1e5,1)}</td>`).join("")}</tr>
+ <tr class="hi"><td>Cumulative</td>${cc.cum.map(v=>`<td>${fmt(v/1e5,1)}</td>`).join("")}</tr></table>`;
+}
+// ================= BUILD CONTROLS =================
+$("presets").innerHTML=Object.entries(PRESETS).map(([k,p])=>`<button class="pbtn" type="button" data-p="${k}">${p.l}</button>`).join("");
+$("prods").innerHTML=PRODUCTS.map(p=>`<div class="prod" id="row-${p.id}"><input type="checkbox" class="chk" id="on-${p.id}" aria-label="Use fibre for ${p.name}">
+ <div class="pn"><b>${p.name}</b><small>${p.sub}</small></div>
+ <div class="sl"><input type="range" id="sh-${p.id}" min="0" max="100" step="5" aria-label="Share of lot for ${p.name}"><small id="shv-${p.id}"></small></div>
+ <div class="c4"><select id="ch-${p.id}" aria-label="Channel for ${p.name}">${Object.entries(BASE_CH).map(([k,c])=>`<option value="${k}">${c.n.split(":")[0]}</option>`).join("")}</select></div>
+ <div class="sl c5"><input type="range" id="pr-${p.id}" min="${p.min}" max="${p.max}" step="100" aria-label="Price for ${p.name}"><small id="prv-${p.id}"></small></div>
+ <div class="mk"><span id="mk-${p.id}"></span><div class="mbar"><i id="mb-${p.id}"></i></div></div></div>`).join("");
+$("chan").innerHTML=Object.entries(BASE_CH).map(([k,c])=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b style="font-size:13.5px">${c.n}</b>
+ <div class="ctl" style="border:none;padding:2px 0"><label for="cf-${k}">Price factor</label><output id="ocf-${k}"></output><input type="range" id="cf-${k}" min="0.8" max="1.5" step="0.05"></div>
+ <div class="ctl" style="border:none;padding:2px 0"><label for="cd-${k}">Pays in</label><output id="ocd-${k}"></output><input type="range" id="cd-${k}" min="0" max="150" step="15"></div></div>`).join("");
+function chanLabels(){Object.keys(CH).forEach(k=>{$("ocf-"+k).textContent="× "+Number(CH[k].f).toFixed(2);$("ocd-"+k).textContent=CH[k].d+" days"})}
+function full(){syncControls();chanLabels();render()}
+// ================= EVENTS =================
+function stoleShare(x){const mFrac=.7,gFrac=.3;S.on={ms:x<100,mt:x>0,gs:x<100,gt:x>0};S.share={ms:Math.round(70*(100-x)/100),mt:Math.round(70*x/100),gs:Math.round(30*(100-x)/100),gt:Math.round(30*x/100)}}
+document.addEventListener("input",e=>{const t=e.target;if(t.type!=="range")return;const v=+t.value;setFill(t);
+ if(t.dataset.p){P[t.dataset.p]=v}
+ else if(t.id==="slGI"){S.price.gs=v;S.preset="custom"}
+ else if(t.id==="slStole"){stoleShare(v);S.preset="custom"}
+ else if(t.id.startsWith("sh-")){S.share[t.id.slice(3)]=v;S.preset="custom"}
+ else if(t.id.startsWith("pr-")){S.price[t.id.slice(3)]=v;S.preset="custom"}
+ else if(t.id.startsWith("cf-")){CH[t.id.slice(3)].f=v}
+ else if(t.id.startsWith("cd-")){CH[t.id.slice(3)].d=v}
+ syncControls();chanLabels();render()});
+document.addEventListener("change",e=>{const t=e.target;if(t.id.startsWith("on-")){S.on[t.id.slice(3)]=t.checked;if(t.checked&&!S.share[t.id.slice(3)])S.share[t.id.slice(3)]=10;S.preset="custom"}
+ else if(t.id.startsWith("ch-")){S.ch[t.id.slice(3)]=t.value;S.preset="custom"}else if(t.id==="pedal"){S.pedal=t.checked}else return;syncControls();render()});
+document.addEventListener("click",e=>{const tb=e.target.closest(".tab");if(tb)showTab(tb.dataset.v);
+ const pb=e.target.closest(".pbtn");if(pb){S=presetState(pb.dataset.p);CH=clone(BASE_CH);full()}});
+function showTab(v){document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x.dataset.v===v));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id===v))}
+full();
+
+// ================= WALKTHROUGH =================
+let running=false,paused=false,aborted=false,elapsed=0,raf=0,current=null;const TOTAL=90000;
+const spot=$("spot"),tip=$("tip"),cur=$("cursor"),wbar=$("wbar");
+function now(){return performance.now()}
+function sleep(ms){return new Promise((res,rej)=>{let last=now(),acc=0;(function tick(){if(aborted)return rej("abort");const t=now();if(!paused){acc+=t-last;elapsed+=t-last}last=t;if(acc>=ms)return res();requestAnimationFrame(tick)})()})}
+function anim(ms,fn){return new Promise((res,rej)=>{let last=now(),acc=0;(function tick(){if(aborted)return rej("abort");const t=now();if(!paused){acc+=t-last;elapsed+=t-last}last=t;const k=Math.min(1,acc/ms);fn(k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2);if(k>=1)return res();requestAnimationFrame(tick)})()})}
+function place(){if(!current)return;const r=current.getBoundingClientRect(),pad=12;spot.style.left=(r.left-pad)+"px";spot.style.top=(r.top-pad)+"px";spot.style.width=(r.width+pad*2)+"px";spot.style.height=(r.height+pad*2)+"px";
+ const tw=tip.offsetWidth,th=tip.offsetHeight,vw=innerWidth,vh=innerHeight;let x,y;
+ if(r.right+tw+28<vw){x=r.right+22;y=Math.max(80,Math.min(vh-th-80,r.top))}else if(r.left-tw-28>0){x=r.left-tw-22;y=Math.max(80,Math.min(vh-th-80,r.top))}
+ else{x=Math.max(12,Math.min(vw-tw-12,r.left+r.width/2-tw/2));y=r.bottom+18+th<vh-70?r.bottom+18:Math.max(70,r.top-th-18)}
+ tip.style.left=x+"px";tip.style.top=y+"px"}
+function loop(){place();const p=Math.min(1,elapsed/TOTAL);$("wProg").style.width=(p*100)+"%";const left=Math.max(0,TOTAL-elapsed)/1000;$("wTime").textContent=Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0");if(running)raf=requestAnimationFrame(loop)}
+async function focus(sel,n,title,text,dec){const el=document.querySelector(sel);current=el;
+ const r=el.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-90){scrollTo({top:Math.max(0,scrollY+r.top-Math.max(100,(innerHeight-r.height)/2)),behavior:"smooth"})}
+ tip.classList.remove("show");await sleep(380);
+ $("tipSt").textContent=`STEP ${n} OF 12`;$("tipH").textContent=title;$("tipP").innerHTML=text;$("tipD").innerHTML=dec?`<b>DECISION</b>${dec}`:"";$("tipD").style.display=dec?"block":"none";
+ spot.style.opacity=1;place();tip.classList.add("show");await sleep(300)}
+function cursorTo(x,y){cur.classList.add("glide");cur.style.opacity=1;cur.style.left=x+"px";cur.style.top=y+"px";return sleep(600).then(()=>cur.classList.remove("glide"))}
+function thumbXY(el){const r=el.getBoundingClientRect();const f=(el.value-el.min)/(el.max-el.min);return[r.left+10+f*(r.width-20),r.top+r.height/2]}
+async function drag(id,to,ms){const el=$(id);const from=+el.value;const[x,y]=thumbXY(el);await cursorTo(x-3,y-2);cur.classList.add("press");
+ await anim(ms,k=>{el.value=from+(to-from)*k;el.dispatchEvent(new Event("input",{bubbles:true}));const[a,b]=thumbXY(el);cur.style.left=(a-3)+"px";cur.style.top=(b-2)+"px"});
+ el.value=to;el.dispatchEvent(new Event("input",{bubbles:true}));cur.classList.remove("press")}
+async function tab(v){const t=document.querySelector(`.tab[data-v="${v}"]`);const r=t.getBoundingClientRect();await cursorTo(r.left+r.width/2,r.top+r.height/2);cur.classList.add("press");await sleep(180);showTab(v);scrollTo({top:0,behavior:"smooth"});cur.classList.remove("press");await sleep(500)}
+async function run(){
+ // 1 forecast
+ await tab("v1");R.fc=0;render();
+ await focus("#cFc",1,"Four years of sales, one rhythm","Watch the quarters build: every <b>October–December</b> towers over the rest. The dark bars are FY27: <b>1,102 SE</b> in Q3 alone, <b>40%</b> of the year.","Plan capacity and fibre around the Q3 peak, not around the annual total.");
+ await anim(2600,k=>{R.fc=k;fcChart()});await sleep(3300);
+ // 2 algorithm
+ await focus("#cAlgo",2,"The algorithm behind the forecast","<b>Multiplicative seasonal decomposition</b>: ratio-to-moving-average seasonal indices (<b>0.86 / 0.66 / 1.59 / 0.89</b>) × an <b>OLS trend</b> of +10.9 SE a quarter. Refit on FY23–25, it predicted FY26 within <b>1.6%</b>.","Trust the seasonal shape; size buffers on the case’s wider 12% demand error.");
+ await sleep(7600);
+ // 3 newsvendor
+ await focus("#cBuy",3,"How much fibre to buy in July","A kilo short costs <b>₹9,000</b> extra in Srinagar; a kilo too many costs <b>₹2,550</b> to carry a year. The newsvendor balances the two: critical ratio <b>0.78</b> → buy <b>703 kg</b>.","Buy 703 kg in Leh in July, ₹1.195 crore.");
+ await sleep(4800);
+ // 4 emergency price
+ await focus("#cBuy",4,"What if emergency fibre gets dearer?","Dragging the Srinagar price from ₹26,000 to ₹34,000: a shortage now costs more, so the critical ratio rises and the model <b>buys a bigger buffer</b>. Watch the big number climb past 730 kg.","The dearer the fallback, the more you lock in at the Leh price.");
+ await drag("slEm",34000,2600);await sleep(1800);await drag("slEm",26000,1100);
+ // 5 sigma
+ await focus("#cBuy",5,"What if demand is harder to predict?","Raising the error from 12% to 22% widens the buffer: uncertainty itself has a price in kilos.","Better forecasts free cash; a 1.6% holdout lets us run on the case’s 12%.");
+ await drag("slSig",22,2200);await sleep(1600);await drag("slSig",12,900);
+ // 6 when to buy
+ await focus("#cStock",6,"When to buy: the store runs dry","If demand runs <b>20% hot</b>, the July fibre runs out in <b>May</b>. The bars turn <b style=\"color:#B42318\">red</b> and the calendar flags a <b>top-up in April</b>, before the shortfall.","Set a December checkpoint: top up early in Srinagar, never in a February panic.");
+ await drag("slMult",20,2800);await sleep(3400);await drag("slMult",0,900);
+ // 7 allocation
+ await tab("v2");
+ await focus("#cProds",7,"Tick what each kilo becomes","Every product line shows its <b>margin per kilo of fibre</b>. At today’s ₹15,000 the GI hand-spun shawl earns just <b style=\"color:#B42318\">₹1,356 a kilo</b>; the machine-spun shawl earns ₹29,856.","One list price for both yarns hides a loss-maker.");
+ await sleep(5600);
+ // 8 reprice GI
+ await focus("#row-gs",8,"Reprice the GI shawl","Sliding the GI price to <b>₹22,600</b>, cost ÷ 0.65 for a 35% margin: its margin per kilo climbs to <b>₹31,756</b>, level with machine-spun.","Price the GI shawl at ₹22,600.");
+ await drag("pr-gs",22600,3000);await sleep(2600);
+ // 9 margin chart + stole
+ await focus("#cMpk",9,"No product left behind","The GI stole at ₹8,000 still earns only ₹5,356 a kilo. Move it to <b>₹12,000</b> and every line clears ₹29,000 a kilo.","Price the GI stole at ₹12,000.");
+ await drag("pr-gt",12000,2200);await sleep(2600);
+ S=clone(BASE_S);CH=clone(BASE_CH);full();
+ // 10 cash
+ await tab("v3");
+ await focus("#cCash",10,"When does ₹1.2 crore come back?","Fibre is paid in July; cash bottoms near <b>−₹132 L</b> in September and the July lot <b>breaks even in January</b> when buyers pay on delivery.","Tell the bank the month it is repaid: January.");
+ await sleep(5200);
+ // 11 terms
+ await focus("#fTerms",11,"Payment terms move the month","Same products, same prices. Give every buyer <b>60 days</b> to pay and the bars sink: break-even slides from <b>January to April</b>.","Credit costs three months of cash: price it, or keep wholesale terms short.");
+ await drag("slTerms",60,2800);await sleep(3000);await drag("slTerms",0,900);
+ // 12 GI pulls it forward
+ await focus("#cLev",12,"The right price pulls cash forward","Back on delivery terms, reprice GI to <b>₹22,600</b>: break-even moves to <b>December</b> and June cash rises by about <b>₹55 L</b>.","Choose the mix that ships in time, earns per kilo and repays the July cash before the next buy.");
+ await drag("slGI",22600,2600);await sleep(3800);
+}
+function cleanup(){running=false;cancelAnimationFrame(raf);spot.style.opacity=0;tip.classList.remove("show");cur.style.opacity=0;wbar.style.display="none";current=null;paused=false;$("wPause").textContent="Pause";reset();full();showTab("v1");scrollTo({top:0})}
+async function startWalk(){$("intro").classList.remove("show");$("outro").classList.remove("show");if(running)return;running=true;aborted=false;paused=false;elapsed=0;reset();full();showTab("v1");scrollTo({top:0});
+ wbar.style.display="flex";loop();try{await run();cleanup();$("outro").classList.add("show")}catch(e){cleanup()}}
+$("wPause").onclick=()=>{paused=!paused;$("wPause").textContent=paused?"Resume":"Pause"};
+$("wSkip").onclick=()=>{aborted=true;setTimeout(()=>$("outro").classList.add("show"),60)};
+addEventListener("keydown",e=>{if(!running)return;if(e.key==="Escape")$("wSkip").click();if(e.key===" "){e.preventDefault();$("wPause").click()}});
+$("startW").onclick=()=>{clearInterval(cd);startWalk()};$("skipW").onclick=()=>{clearInterval(cd);$("intro").classList.remove("show")};
+$("explore").onclick=()=>{$("outro").classList.remove("show")};$("again").onclick=startWalk;$("replay").onclick=startWalk;
+addEventListener("resize",place);
+let cd=0;const params=new URLSearchParams(location.search);
+if(params.has("nowalk")){}else{$("intro").classList.add("show");let n=5;$("countTxt").textContent=`Starting automatically in ${n}…`;cd=setInterval(()=>{n--;if(n<=0){clearInterval(cd);startWalk()}else $("countTxt").textContent=`Starting automatically in ${n}…`},1000)}
+}
+</script>
+</body>
+</html>
